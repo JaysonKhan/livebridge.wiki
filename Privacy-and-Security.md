@@ -14,7 +14,10 @@ how the gateway is secured.
 - **An account holds counts, never content.** E-mail, Google id, balance and usage counters — not audio, not text.
 - **Only the meeting app you select** is captured — never the whole system — and only during a session you started.
 - **Analytics are local and numbers-only.** Never what was said.
-- **Statistics sharing is opt-in and off by default.**
+- **Statistics sharing is on by default — numbers only.** Switch it off in the **Analytics** panel; an earlier "off" is
+  kept.
+- **Problem reports only when you send one.** The diagnostic log never holds what was said, keys or tokens, and you see
+  exactly what is sent first.
 
 ## What happens to each kind of data
 
@@ -29,8 +32,10 @@ how the gateway is secured.
 | **Voice list and samples** | Read through the gateway each time a picker opens: the approved list in account mode, your ElevenLabs account's voices in own-keys and own-gateway mode. Samples download from the provider's public storage | Gateway keeps the list in memory for 10 minutes |
 | **Conversation export** | Only when you press **Export conversation** and choose where to save — a Markdown file | Until you delete it |
 | **Analytics log** (numbers only) | `~/Library/Application Support/LiveBridge/analytics.jsonl` or `%APPDATA%\LiveBridge\analytics.jsonl` | Until you press **Clear log** (capped at 20 MB plus one previous file) |
-| **Shared statistics** (opt-in) | The same numbers-only records with a random install ID, sent to the developer's collector at `jaysonkhan.com` | Raw records 180 days; only aggregates are published |
-| **Feedback** | Only when you write and submit it: message, optional e-mail and a 1–5 rating | Until the developer deletes it |
+| **Shared statistics** (on by default, numbers only) | The same numbers-only records with a random install ID, sent to the developer's collector at `jaysonkhan.com` | Raw records 180 days; only aggregates are published |
+| **Feedback** | Only when you write and submit it: message, optional e-mail (signed in: your account's, which you can clear) and a 1–5 rating | Until the developer deletes it |
+| **Diagnostic log** (no speech, keys or tokens) | In memory and in `diagnostics.log` next to the analytics log (about 512 KB at most). Leaves the computer only inside a problem report | Rolls over by itself |
+| **Problem report** | Only when you press **Send** in **Report a problem**: description, the e-mail in the form, app/OS version, connection mode and — unless you untick it — the device list and the diagnostic log | Until the developer deletes it |
 
 Nothing is captured before **Start session** and the consent confirmation, and nothing after stop, panic or app exit.
 
@@ -79,16 +84,30 @@ text **lengths** in characters, the model that answered, error codes, reconnects
 contains the text itself — that is covered by a test. Switch it off, export it or clear it from the **Analytics** panel.
 Sessions against fake providers are excluded.
 
-### Sharing statistics (opt-in)
+### Sharing statistics (on by default)
 
-Off by default. If you switch on **Share anonymous statistics**, the app uploads those same records plus the app
-version, the OS version, the interface language and a random install ID (not derived from your hardware, account or
-network). **Never sent:** anything that was said, translations, audio, device names, the gateway address, keys. The
+On by default, so that errors on other people's computers reach the developer. Unless you switch off **Share
+anonymous statistics**, the app uploads those same records plus the app version, the OS version, the interface
+language and a random install ID (not derived from your hardware, account or network). Up to release 1.2.0 it was
+off by default; if you switched it off yourself (or switched the analytics log off), it stays off after the update.
+Otherwise it starts after the update from that moment on — numbers recorded before are not sent. **Never sent:** anything that was said, translations, audio, device names, the gateway address, keys. The
 collector does not store IP addresses with the data and publishes aggregates only at
 [jaysonkhan.com/services/livebridge](https://jaysonkhan.com/services/livebridge/). Wire format:
 [`docs/telemetry-api.md`](https://github.com/JaysonKhan/livebridge/blob/main/docs/telemetry-api.md).
 
 Forks can change or remove the collector address (`telemetryEndpoint` preference / `TelemetryUploader.defaultEndpoint`).
+
+### Problem reports and the diagnostic log
+
+From the moment it starts, the app keeps a **diagnostic log**: app and OS version, connection mode, your account's
+e-mail (account mode only), the gateway's host name, your audio devices and the ones you chose (names, sample rate,
+Bluetooth or USB), the meeting apps you chose, settings, each Start, state changes and reconnects, error codes, failed
+requests (status and code only), turn timings and app errors. It **never** holds what was said, translations, keys,
+tokens or the refresh token — captions are not recorded, and every line passes a filter that replaces anything shaped
+like a key or token with `[secret]` (tested). **Report a problem** — the bug icon at the top right — sends your
+description and, unless you untick **Include the diagnostic log**, the device list and that log; **Show what will be
+sent** shows the exact text first. Only the developer sees reports; the notification the developer gets in a private
+Telegram group carries the summary and the log with every e-mail address hidden.
 
 ## Gateway security
 

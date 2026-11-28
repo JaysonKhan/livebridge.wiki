@@ -19,6 +19,9 @@ gateway in seconds.
 
 | Symptom | Cause and fix |
 |---|---|
+| **I speak but nothing is translated; the talk panel stays grey** | In **Hold to talk** nothing is sent until you hold **Space** or the panel — it turns teal while you are heard. Prefer not to hold? Switch to **Automatic** above the panel. Grey with a crossed-out microphone means *Mute my outgoing speech* is on |
+| **Windows: AirPods / a Bluetooth headset goes silent or sounds like a phone call** | The headset's own microphone is chosen as **Microphone**. Windows then switches the headset to Hands-Free: its stereo output goes silent and the sound drops to phone quality. Choose the laptop's built-in or a USB microphone and keep the headset as **Headphones** — the setup warns about this |
+| **The translation plays on the laptop speakers, not in my headphones** | **Headphones** in the setup is not the device the system plays through (for example AirPods connected but the speakers chosen). Pick your headphones there — speakers next to the microphone also cause echo |
 | **Balance is empty — top up** / *Your balance is empty. Top up to start.* | Account mode. The balance is zero, so **Start** is blocked, or a running session ended and captions stopped. Open the header chip → **Top up**, pay in the browser, and come back to the app; the balance refreshes when the window is active again. [Accounts and Top-Up](Accounts-and-Top-Up) |
 | **The session ended after 10 minutes without speech** (`idle_timeout`) | The gateway ends a session when nobody has spoken on either side for 10 minutes. Press **Start** again |
 | **The session continued on another device** (`session_replaced`) | The same account started a session on another computer. An account has one session at a time. Start again here if you want it back; that ends the other one |
@@ -91,5 +94,7 @@ Logs contain event names, ids, counts and provider error codes — never transcr
 
 - Read the detailed Uzbek guide: [`docs/setup-guide.md`](https://github.com/JaysonKhan/livebridge/blob/main/docs/setup-guide.md)
 - Check the [FAQ](FAQ)
+- **Report a problem** from the app (bug icon, top right): it sends your description with a diagnostic log you can
+  inspect first — no speech, keys or tokens.
 - [Open an issue](https://github.com/JaysonKhan/livebridge/issues) with your platform, mode, the error code and what you
   expected — never paste keys or tokens.

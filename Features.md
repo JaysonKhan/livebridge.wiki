@@ -50,7 +50,13 @@ and voices work the same in all three.
 | **Auto: VAD** | Your speech is sent when you pause |
 | **Auto: turn prediction** | The speech model predicts when you have finished a thought |
 
-In automatic modes the app briefly closes the microphone while its own translated voice is playing (echo hold).
+In automatic modes the app briefly closes the microphone while its own translated voice is playing (echo hold); the
+talk panel says so while it lasts.
+
+**Switch during a call.** Above the talk panel a **Hold to talk | Automatic** switch changes the mode at once, without
+restarting the session (Automatic is the last automatic mode chosen in the setup — VAD at first). The panel shows what
+happens to your voice: **teal with moving bars** means your microphone is being sent; **flat grey bars** mean nothing
+is sent. Muted, direct (bypass) and connecting states are spelled out. Neither mode makes a turn slower.
 
 ## 90 languages, any pair
 
@@ -127,10 +133,17 @@ automatically checked for clipped text in both platform looks.
 - **Rate translations** — 👍 / 👎 next to each translation, recorded in your local analytics (the rating, never the text).
 - **Local analytics** — speed per stage (speech recognition, translation, synthesis, end to end), errors, reconnects
   and your ratings. Numbers only; export or clear any time.
-- **Opt-in statistics sharing** — off by default. If you switch it on, the same numbers are shared with a random
-  install ID, and the totals are published at
+- **Statistics sharing** — on by default, numbers only (timings, counts, error codes), shared with a random install
+  ID; nothing recorded before you updated is sent. Switch it off any time under **Analytics → Share anonymous
+  statistics**. The totals are published at
   [jaysonkhan.com/services/livebridge](https://jaysonkhan.com/services/livebridge/).
+- **Report a problem** — the bug icon at the top right. Describe what went wrong; the app adds a diagnostic log
+  (devices, settings, errors and timings since launch — never what was said, keys or tokens). **Show what will be
+  sent** displays it exactly, and you can untick the log.
 - **Send feedback** — straight from the app to the developer, with an optional e-mail and rating.
+- **Headset hints** — the setup warns when the translation would play somewhere you don't expect: headphones that are
+  not the system's output device, or (Windows) a Bluetooth headset's own microphone, which switches it to
+  phone-quality Hands-Free and silences its stereo output.
 - **Automatic reconnect** — up to five attempts after a network drop or a gateway restart; nothing stale is replayed.
 - **Per-turn latency breakdown** in the session panel.
 

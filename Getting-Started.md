@@ -80,7 +80,8 @@ way.
 1. Open **JK - LiveBridge** and connect as in Step 2.
 2. Set the mode to **Captions only** — the safest way to start, and the cheapest on an account.
 3. Press **Start session**. Read the disclosure, tick *The other participants have been informed and agreed*, confirm.
-4. Hold **Space** and speak.
+4. Hold **Space** (or the talk panel) and speak — the panel turns teal while your voice is sent. To speak without
+   holding anything, switch **Hold to talk | Automatic** above the panel to **Automatic**; it works mid-session.
 
 With an account, the header chip shows your balance as "≈ N min" for the current mode.
 
@@ -153,7 +154,8 @@ walkthrough — Zoom, Google Meet, browsers, consent and in-call controls — is
 | **Auto: VAD** | When you pause |
 | **Auto: turn prediction** | When the speech model predicts you have finished a thought |
 
-Automatic modes keep the microphone open, so wear headphones.
+Automatic modes keep the microphone open, so wear headphones. You can switch between holding and automatic during a
+session with the switch above the talk panel.
 
 ---
 
