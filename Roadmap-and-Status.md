@@ -2,8 +2,9 @@
 is built in the open, and this page is deliberately honest — read it before you rely on the tool for something
 important.
 
-Current release: **[1.2.0](https://github.com/JaysonKhan/livebridge/releases/latest)** (2026-11-27) — start screen,
-Sign in with Google, balance and top-up, own API keys mode and a hosted gateway, for macOS and Windows. Detailed evidence, commands and results:
+Current release: **[1.2.2](https://github.com/JaysonKhan/livebridge/releases/latest)** (2026-11-30), for macOS and
+Windows: Sign in with Google, balance and top-up, own API keys, the hosted gateway, problem reports from the app and
+the hold / automatic switch during a call. Detailed evidence, commands and results:
 [`IMPLEMENTATION_STATUS.md`](https://github.com/JaysonKhan/livebridge/blob/main/IMPLEMENTATION_STATUS.md).
 
 ---
@@ -93,6 +94,8 @@ Not planned for now: mobile apps, team accounts, subscriptions.
 
 | Version | Highlights |
 |---|---|
+| **1.2.2** | The app asks again at once when a sign-in refresh is lost on the network, so a weak connection no longer signs you out. On the hosted service: speech is charged only when audio arrives; signing a device out ends its running session; a refused own key ends the session at once; one own-keys session per address; a connection that starts no session within 15 seconds is closed |
+| **1.2.1** | **Hold to talk / Automatic** switch during a call, with a live waveform panel; **Report a problem** with a diagnostic log; statistics sharing on by default (numbers only); headphone hints, including Bluetooth headsets on Windows; the macOS app signed with a stable certificate so Keychain access survives updates |
 | **1.2.0** | **Start screen** with three ways to connect; **Sign in with Google** and **5 free minutes**; balance chip and **Top up**; **own API keys** mode; the **hosted gateway**; voices chosen per connection mode, with an approved list for accounts; banners for empty balance, idle timeout, a session continued on another device and a busy service. macOS DMG and Windows installer |
 | **1.1.0** | **Windows support**: WASAPI engine, per-app capture, VB-CABLE, a per-user installer with the release; a portable C++ engine core; **voice choice** with search, filters and samples; native look per platform (macOS / Windows 11 Fluent); the gateway hosted behind HTTPS |
 | **1.0.0** | macOS app **JK - LiveBridge** with its icon and DMG; any pair of 90 languages; crosstalk and echo filters; interface in four languages; conversation export; local analytics; opt-in statistics and feedback; MIT license |

@@ -116,12 +116,12 @@ yoki **Auto: turn prediction** (fikringiz tugaganini model o'zi aniqlaydi).
 ## O'rnatish
 
 1. **Ilovani yuklab oling:** [Releases sahifasi](https://github.com/JaysonKhan/livebridge/releases/latest) (hozirgi
-   versiya — **1.2.0**).
-   - **macOS** (14.2+): `JK-LiveBridge-1.2.0.dmg` ni oching, **JK - LiveBridge**'ni Applications'ga torting (oynadagi
+   versiya — **1.2.2**).
+   - **macOS** (14.2+): `JK-LiveBridge-1.2.2.dmg` ni oching, **JK - LiveBridge**'ni Applications'ga torting (oynadagi
      ko'rsatkich ham shuni ko'rsatadi). Birinchi ochishda: System Settings → Privacy & Security → **Open Anyway**.
-     1.1.0 dan yangilasangiz, macOS bir marta ilova Keychain'dagi saqlangan tokendan foydalanishi mumkinmi, deb so'rashi
-     mumkin — **Always Allow** ni bosing.
-   - **Windows** (10/11, 64-bit): `JK-LiveBridge-1.2.0-windows-setup.exe` ni ishga tushiring (administrator huquqi
+     1.2.0 yoki undan eski versiyadan yangilasangiz, macOS bir marta ilova Keychain'dagi saqlangan tokendan
+     foydalanishi mumkinmi, deb so'raydi — **Always Allow** ni bosing.
+   - **Windows** (10/11, 64-bit): `JK-LiveBridge-1.2.2-windows-setup.exe` ni ishga tushiring (administrator huquqi
      shart emas). SmartScreen chiqsa: **More info → Run anyway**. Ilova ikkinchi marta ochilsa, ishlayotgan oyna
      oldinga chiqadi.
 2. **Boshlang'ich ekranda ulanishni tanlang.** Eng oson yo'l — **Google orqali kirish** (yuqoridagi bo'limga qarang):

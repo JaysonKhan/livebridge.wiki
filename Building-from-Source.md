@@ -59,7 +59,7 @@ open "build/macos/Build/Products/Release/JK - LiveBridge.app"
 ./scripts/make-dmg.sh      # run from the repository root: builds the app and writes dist/JK-LiveBridge-<version>.dmg
 ```
 
-The version comes from `version:` in `apps/desktop/pubspec.yaml` (1.2.0 at the time of writing). On first run the script
+The version comes from `version:` in `apps/desktop/pubspec.yaml` (1.2.2 at the time of writing). On first run the script
 creates a git-ignored Python virtual environment and installs `dmgbuild` into it, so it needs `python3` and network access.
 `SKIP_BUILD=1` packs an app that is already built.
 
