@@ -31,7 +31,8 @@ provider keys are in the request body of `POST /v1/sessions`, never in a URL or 
 | `keys` | `elevenlabs_api_key` and `gemini_api_key` in the body (16–256 printable ASCII characters each) | The caller's own provider keys, kept in memory for that one session. Off unless the gateway sets `MAX_KEYS_SESSIONS` above 0; until then → `429 session_limit` |
 
 An account has at most one live session: starting another one (for example on a second device) ends the older one with
-`session_replaced`.
+`session_replaced`. The same holds for own-keys sessions from one address: a newer one replaces the older one, so a
+dropped connection can come back at once and one caller cannot hold every own-keys slot.
 
 ### Voices
 
@@ -93,8 +94,9 @@ Exact fields: the zod schema `clientMessage` and the `ServerMessage` type in `me
 
 ## State and ordering rules
 
-1. The first message must be `session.configure`. Audio or any other control before `session.ready` → `bad_state`. A
-   session is configured once.
+1. The first message must be `session.configure`, sent within 15 seconds of connecting — a socket that does not
+   configure in time is closed with `session_expired`, so it cannot hold a session slot. Audio or any other control
+   before `session.ready` → `bad_state`. A session is configured once.
 2. `session.ready` (which also carries `max_session_seconds`) reports a direction as `ready` only when its provider sessions are really open, and is re-sent
    whenever that changes. `providers.mock: true` means fake providers.
 3. Capture frames are accepted only between `capture.start` and `capture.pause`/`stop`, only for the current
@@ -137,11 +139,12 @@ Exact fields: the zod schema `clientMessage` and the `ServerMessage` type in `me
 | `translation_rejected` | The model's output failed the guard and was not spoken |
 | `tts_failed` | Speech synthesis failed |
 | `voice_not_found` | A `tts_failed` with a known cause: the account has no usable voice with that id (unknown, or switched off by its owner). The caption and translation are still sent |
-| `provider_unavailable` | A provider could not be reached |
+| `provider_unavailable` | A provider could not be reached. Fatal for an own-keys session once every direction has given up (a refused key, usually) |
 | `balance_exhausted` | Account mode: the balance ran out during the session. Fatal; the last `account.balance` arrives first |
 | `billing_unavailable` | Account mode: three usage reports in a row failed, so the session was ended. Fatal |
 | `idle_timeout` | No recognised speech in either direction for `IDLE_TIMEOUT_MINUTES` (default 10). Fatal |
-| `session_replaced` | The same account started a session elsewhere. Fatal |
+| `session_replaced` | The same account (or, for own keys, the same address) started a newer session. Fatal |
+| `invalid_token` | Account mode: this device was signed out on the site while its session ran. Fatal; the app refreshes its token and signs out if the site refuses |
 
 `fatal: true` means the gateway closes the socket after the message. The four account/idle codes above, `session_expired`
 and `bad_frame` after too many invalid frames are always fatal; the others are not.
